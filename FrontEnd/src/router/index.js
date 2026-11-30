@@ -10,7 +10,7 @@ const routes = [
   { path: '/login', name: 'login', component: () => import('../views/LoginView.vue'), meta: guestOnly },
   { path: '/cadastro', name: 'cadastro', component: () => import('../views/CadastroView.vue'), meta: guestOnly },
   { path: '/upload', name: 'upload', component: () => import('../views/UploadView.vue'), meta: requiresAuth },
-  { path: '/relatorio', name: 'relatorio', component: () => import('../views/RelatorioView.vue'), meta: requiresAuth },
+  { path: '/relatorio', alias: '/relatorios', name: 'relatorio', component: () => import('../views/RelatorioView.vue'), meta: requiresAuth },
   { path: '/dashboard', name: 'dashboard', component: () => import('../views/DashboardView.vue'), meta: requiresAuth },
   { path: '/admin/usuarios', name: 'admin', component: () => import('../views/AdminUsuariosView.vue'), meta: { ...requiresAuth, admin: true } },
   { path: '/app', redirect: { name: 'upload' } },

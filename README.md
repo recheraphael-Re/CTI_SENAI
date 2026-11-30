@@ -18,7 +18,7 @@ flowchart LR
     Java -->|"Indicadores e contratos"| Dashboard["Vue · dashboard"]
 ```
 
-1. Em **Enviar planilha**, o navegador lê o arquivo e abre a **Revisão** com os erros por linha.
+1. Em **Enviar planilha**, o navegador lê o arquivo e abre **Relatórios** com o resumo da validação, os erros por linha e os avisos das linhas válidas.
 2. Ao confirmar o envio, o Spring revalida os registros e encaminha as linhas aprovadas ao Python.
 3. O Python padroniza os registros, calcula as estatísticas e salva o lote no PostgreSQL. O dashboard permite selecionar o lote e consultar os contratos.
 

@@ -85,6 +85,20 @@ function limparTexto(valor) {
   return String(valor ?? '').trim().replace(/\s+/g, ' ')
 }
 
+// Ajustes e situações que merecem conferência sem bloquear uma linha válida.
+export function avisosDaLinha(registro, bruto, hoje) {
+  const avisos = []
+  const campos = [['empresa', 'Empresa'], ['consultor', 'Consultor'], ['cidade', 'Cidade']]
+  for (const [campo, rotulo] of campos) {
+    if (typeof bruto?.[campo] === 'string' && bruto[campo] !== registro[campo]) {
+      avisos.push(`${rotulo}: espaços extras removidos.`)
+    }
+  }
+  if (registro.faturamento === 0) avisos.push('Faturamento zerado.')
+  if (registro.dataInicio > hoje) avisos.push('Data de contratação no futuro.')
+  return avisos
+}
+
 // Lê os domínios da aba listas_referencia, caindo no padrão quando ela não existe
 function lerListas(XLSX, pasta) {
   const nome = pasta.SheetNames.find((n) => normalizar(n) === normalizar(ABA_LISTAS))
@@ -193,7 +207,7 @@ function validar(registro, bruto, listas, vistos, temEmail, anual) {
   }
 
   if (registro.faturamento < 0) {
-    acusar('VALOR_NEGATIVO', 'faturamento_mensal', 'Faturamento mensal negativo.')
+    acusar('VALOR_NEGATIVO', anual ? 'faturamento_anual' : 'faturamento_mensal', anual ? 'Faturamento anual negativo.' : 'Faturamento mensal negativo.')
   }
   if (registro.valorServico < 0) {
     acusar('VALOR_NEGATIVO', 'valor_servico', 'Valor do serviço negativo.')

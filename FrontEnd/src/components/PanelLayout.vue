@@ -14,7 +14,7 @@ const botaoMenu = ref(null)
 const links = computed(() => [
   { name: 'home', texto: 'Início', icone: '🏠' },
   { name: 'upload', texto: 'Enviar planilha', icone: '📤' },
-  { name: 'relatorio', texto: 'Revisão', icone: '📋' },
+  { name: 'relatorio', texto: 'Relatórios', icone: '📋' },
   { name: 'dashboard', texto: 'Dashboard', icone: '📈' },
   ...(auth.isAdmin ? [{ name: 'admin', texto: 'Usuários', icone: '👥' }] : [])
 ])

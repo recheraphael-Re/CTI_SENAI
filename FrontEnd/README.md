@@ -14,7 +14,7 @@ Acesse http://localhost:5173. `VITE_API_URL` aponta para o endereço base da API
 | `/` | Início |
 | `/login`, `/cadastro` | Acesso e criação de conta |
 | `/upload` | Seleção e leitura da planilha |
-| `/relatorio` | Validação por linha e confirmação de envio |
+| `/relatorio`, `/relatorios` | Relatório da planilha com erros e avisos por linha, filtros e confirmação de envio |
 | `/dashboard` | Indicadores, histórico e contratos por lote |
 | `/admin/usuarios` | Aprovação de contas e perfis de acesso |
 

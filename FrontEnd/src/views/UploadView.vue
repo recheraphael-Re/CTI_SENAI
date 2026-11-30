@@ -49,7 +49,7 @@ function soltar(evento) {
     </label>
     <p v-if="store.erro" role="alert" class="mt-4 rounded-lg bg-rose-50 p-3 text-rose-700 dark:bg-rose-950 dark:text-rose-300">{{ store.erro }}</p>
     <RouterLink v-if="store.temDados" :to="{ name: 'relatorio' }" class="mt-5 inline-block font-semibold text-brand hover:underline dark:text-brand-light">
-      Voltar à revisão de {{ store.nomeArquivo }}
+    Voltar ao relatório de {{ store.nomeArquivo }}
     </RouterLink>
   </section>
 </template>
