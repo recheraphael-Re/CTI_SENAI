@@ -12,7 +12,7 @@ const links = computed(() => [
   { name: 'home', texto: 'Início' },
   ...(auth.logado ? [
     { name: 'upload', texto: 'Enviar planilha' },
-    { name: 'relatorio', texto: 'Revisão' },
+    { name: 'relatorio', texto: 'Relatórios' },
     { name: 'dashboard', texto: 'Dashboard' },
     ...(auth.isAdmin ? [{ name: 'admin', texto: 'Usuários' }] : [])
   ] : [

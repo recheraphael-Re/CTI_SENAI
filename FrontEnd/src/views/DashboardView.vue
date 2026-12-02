@@ -22,7 +22,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19h16M7 15v-4m5 4V5m5 10V8" stroke-linecap="round" /></svg>
       </div>
       <h3>Sua próxima análise começa com uma planilha</h3>
-      <p>Envie uma planilha e confirme o processamento na tela de revisão.</p>
+      <p>Envie uma planilha e confirme o processamento em Relatórios.</p>
       <RouterLink :to="{ name: 'upload' }" class="analytics-refresh">Enviar planilha</RouterLink>
     </section>
     <template v-else>
