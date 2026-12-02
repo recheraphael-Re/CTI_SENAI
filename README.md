@@ -2,6 +2,8 @@
 
 O CTI Insights é um projeto integrador do SENAI para importar planilhas comerciais da Provedor CTI, revisar problemas de qualidade dos dados e consultar indicadores de clientes e contratos por lote.
 
+**Equipe do projeto:** Raphael Gouvêa Reche, Alan Muterle, Maycol Ticona, Rogério Bertolino e Yasmin Bertolino.
+
 ## Arquitetura e responsabilidades
 
 ```mermaid

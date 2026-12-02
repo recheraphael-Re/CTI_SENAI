@@ -4,6 +4,8 @@ Projeto integrador SENAI — Análise e Desenvolvimento de Sistemas
 
 Raphael Gouvêa Reche — RA 26164063
 
+Equipe do projeto — Alan Muterle, Maycol Ticona, Rogério Bertolino e Yasmin Bertolino
+
 02/12/2026
 
 ## 1 Projeto e documentação
