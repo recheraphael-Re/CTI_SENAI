@@ -33,6 +33,24 @@ async function alterar(usuario, status) {
   } catch (e) { erro.value = mensagemErro(e) }
   finally { alterando.value = null }
 }
+async function excluir(usuario) {
+  if (carregando.value || alterando.value !== null || usuario.id === auth.usuario?.id) return
+  if (!window.confirm(`Excluir permanentemente a conta de ${usuario.nome} (${usuario.email})?`)) return
+
+  alterando.value = usuario.id
+  erro.value = ''
+  mensagem.value = ''
+  try {
+    await api.delete(`/admin/usuarios/${encodeURIComponent(usuario.id)}`)
+    usuarios.value = usuarios.value.filter(u => u.id !== usuario.id)
+    delete perfis.value[usuario.id]
+    mensagem.value = `Usuário ${usuario.nome} excluído.`
+  } catch (e) {
+    erro.value = mensagemErro(e)
+  } finally {
+    alterando.value = null
+  }
+}
 onMounted(carregar)
 </script>
 <template>
@@ -56,7 +74,7 @@ onMounted(carregar)
     <p v-else-if="!usuarios.length && !erro">Nenhum usuário cadastrado.</p>
     <div v-else-if="usuarios.length" class="overflow-x-auto">
       <table class="w-full text-left text-sm">
-        <caption class="sr-only">Usuários e ações de aprovação e bloqueio</caption>
+        <caption class="sr-only">Usuários e ações de aprovação, bloqueio e exclusão</caption>
         <thead><tr><th scope="col" class="p-3">Nome</th><th scope="col" class="p-3">E-mail</th><th scope="col" class="p-3">Perfil</th><th scope="col" class="p-3">Status</th><th scope="col" class="p-3">Ações</th></tr></thead>
         <tbody><tr v-for="u in usuarios" :key="u.id" class="border-t border-slate-200 dark:border-slate-700">
           <td class="p-3">{{ u.nome }}</td><td class="p-3">{{ u.email }}</td>
@@ -66,9 +84,10 @@ onMounted(carregar)
               <option value="ADMIN">Administrador</option>
             </select>
           </td><td class="p-3">{{ u.status }}</td>
-          <td class="p-3"><div class="flex gap-2">
+          <td class="p-3"><div class="flex flex-wrap gap-2">
             <button class="rounded bg-emerald-700 px-3 py-2 text-white disabled:opacity-50" :disabled="carregando || alterando !== null || (u.status === 'ATIVO' && perfis[u.id] === u.perfil)" :aria-label="`Salvar e ativar ${u.nome}`" @click="alterar(u, 'ATIVO')">{{ u.status === 'ATIVO' ? 'Salvar perfil' : 'Aprovar e ativar' }}</button>
             <button class="rounded bg-red-700 px-3 py-2 text-white disabled:opacity-50" :disabled="carregando || alterando !== null || u.status === 'BLOQUEADO' || u.id === auth.usuario?.id" :aria-label="`Bloquear ${u.nome}`" @click="alterar(u, 'BLOQUEADO')">Bloquear</button>
+            <button type="button" class="rounded border border-red-600 px-3 py-2 text-red-700 disabled:opacity-50 dark:text-red-300" :disabled="carregando || alterando !== null || u.id === auth.usuario?.id" :aria-label="`Excluir ${u.nome}`" @click="excluir(u)">Excluir</button>
           </div></td>
         </tr></tbody>
       </table>

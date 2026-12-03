@@ -1,8 +1,11 @@
 <template>
-  <section class="analytics-page" aria-labelledby="relatorio-titulo">
+  <section class="analytics-page relatorio-imprimivel" aria-labelledby="relatorio-titulo">
     <header class="analytics-heading">
       <h1 id="relatorio-titulo" class="text-3xl font-bold text-brand dark:text-brand-light">Relatório da planilha</h1>
       <p>Confira os erros e avisos por linha antes de enviar os registros válidos.</p>
+      <button v-if="store.temDados" type="button" class="analytics-refresh mt-4 print:hidden" @click="imprimirRelatorio">
+        Imprimir relatório
+      </button>
     </header>
 
     <section v-if="!store.temDados" class="analytics-empty">
@@ -38,7 +41,7 @@
         </div>
       </section>
       <div class="mb-6 rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-        <div class="flex flex-wrap items-center gap-4">
+        <div class="flex flex-wrap items-center gap-4 print:hidden">
           <button
             v-if="!store.loteSalvo"
             type="button"
@@ -66,7 +69,7 @@
       </div>
 
       <h2 class="mb-3 text-lg font-bold">Validação por linha</h2>
-      <div class="mb-4 flex flex-wrap items-end gap-3">
+      <div class="mb-4 flex flex-wrap items-end gap-3 print:hidden">
         <label class="grid w-full min-w-0 gap-1 text-sm font-medium sm:w-auto">
           Exibir linhas
           <select :value="filtroAtivo" class="rounded-lg border border-slate-300 bg-white px-3 py-2 dark:border-slate-700 dark:bg-slate-800"
@@ -178,6 +181,10 @@ const busca = ref('')
 const filtro = ref('')
 
 const store = useUploadStore()
+
+function imprimirRelatorio() {
+  window.print()
+}
 const dataUploadFormatada = computed(() => store.dataUpload
   ? new Date(store.dataUpload).toLocaleString('pt-BR') : 'Não informado')
 const filtroAtivo = computed(() => filtro.value || (store.totalComErro ? 'erros' : 'todas'))
@@ -217,3 +224,40 @@ function corDoStatus(status) {
   return 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400'
 }
 </script>
+
+<style>
+@media print {
+  @page relatorio { size: A4 landscape; margin: 12mm; }
+
+  .relatorio-imprimivel { page: relatorio; }
+
+  body:has(.relatorio-imprimivel),
+  .relatorio-imprimivel,
+  .relatorio-imprimivel * {
+    color: #000 !important;
+    background: transparent !important;
+    border-color: #ccc !important;
+    box-shadow: none !important;
+  }
+
+  #app > div:has(.relatorio-imprimivel),
+  #conteudo:has(.relatorio-imprimivel) {
+    min-height: 0;
+    max-width: none;
+    padding: 0;
+  }
+
+  #app > div:has(.relatorio-imprimivel) > :not(#conteudo) { display: none; }
+  .relatorio-imprimivel .overflow-x-auto { overflow: visible; }
+  .relatorio-imprimivel thead { display: table-header-group; }
+  .relatorio-imprimivel tr { break-inside: avoid; }
+  .relatorio-imprimivel th,
+  .relatorio-imprimivel td {
+    min-width: 0;
+    padding: 5px;
+    font-size: 9pt;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+</style>
