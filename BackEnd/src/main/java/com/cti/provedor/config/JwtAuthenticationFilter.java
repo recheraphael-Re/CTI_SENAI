@@ -29,8 +29,8 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         if (cabecalho != null && cabecalho.startsWith("Bearer ")) {
             String token = cabecalho.substring(7);
             try {
-                String email = jwt.extrairEmailValidado(token); // Verifica assinatura e expiração.
-                var usuario = detailsService.loadUserByUsername(email);
+                var claims = jwt.validar(token);
+                var usuario = detailsService.carregarUsuarioDoToken(claims.getSubject(), claims.get("usuarioId", String.class));
                 if (usuario.isEnabled()) {
                     var autenticacao = new UsernamePasswordAuthenticationToken(usuario, null, usuario.getAuthorities());
                     SecurityContextHolder.getContext().setAuthentication(autenticacao);

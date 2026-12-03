@@ -16,6 +16,7 @@ A planilha de 300 registros usa faturamento mensal e pode ser revisada no navega
 | `GET /api/auth/me` | Autenticado. Retorna a conta da sessão |
 | `GET /api/admin/usuarios` | ADMIN. Lista contas com filtro opcional `status` |
 | `PATCH /api/admin/usuarios/{id}/status` | ADMIN. Recebe `status` e opcionalmente `perfil` |
+| `DELETE /api/admin/usuarios/{id}` | ADMIN. Exclui a conta e retorna `204`. Retorna `409` ao tentar excluir a própria conta |
 | `POST /api/uploads/validadas` | Autenticado. Revalida linhas, encaminha ao ETL e confirma o lote |
 | `GET /api/dashboard` | Autenticado. Consulta o último lote processado ou o lote passado em `?loteId=` |
 | `GET /api/dashboard/lotes` | Autenticado. Lista os lotes |
