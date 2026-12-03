@@ -1,6 +1,7 @@
 package com.cti.provedor.config;
 
 import com.cti.provedor.model.StatusUsuario;
+import com.cti.provedor.model.Usuario;
 import com.cti.provedor.repository.UsuarioRepository;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -16,8 +17,18 @@ public class UsuarioDetailsService implements UserDetailsService {
 
     @Override
     public UserDetails loadUserByUsername(String email) {
+        return detalhes(repository.findByEmailIgnoreCase(email)
+            .orElseThrow(() -> new UsernameNotFoundException("Usuario nao encontrado")));
+    }
+
+    UserDetails carregarUsuarioDoToken(String email, String usuarioId) {
         var usuario = repository.findByEmailIgnoreCase(email)
+            .filter(conta -> conta.getId().toString().equals(usuarioId))
             .orElseThrow(() -> new UsernameNotFoundException("Usuario nao encontrado"));
+        return detalhes(usuario);
+    }
+
+    private UserDetails detalhes(Usuario usuario) {
         return User.withUsername(usuario.getEmail())
             .password(usuario.getSenhaHash())
             .authorities("ROLE_" + usuario.getPerfil().name())

@@ -129,6 +129,25 @@ class AuthIntegrationTest {
         repository.delete(admin);
         assertEquals(401, request("GET", "/auth/me", null, token).statusCode());
     }
+    @Test void excluiContaSemReativarTokenSeEmailForRecadastrado() throws Exception {
+        Usuario admin = user("admin@example.com", PerfilUsuario.ADMIN);
+        Usuario alvo = user("alvo@example.com", PerfilUsuario.USER);
+        String tokenAdmin = jwt.gerar(admin);
+        String tokenAlvo = jwt.gerar(alvo);
+        String rota = "/api/admin/usuarios/" + alvo.getId();
+
+        assertEquals(401, request("DELETE", rota, null, null).statusCode());
+        assertEquals(403, request("DELETE", rota, null, tokenAlvo).statusCode());
+        assertEquals(409, request("DELETE", "/admin/usuarios/" + admin.getId(), null, tokenAdmin).statusCode());
+        assertEquals(204, request("DELETE", rota, null, tokenAdmin).statusCode());
+        assertFalse(repository.existsById(requireNonNull(alvo.getId())));
+        assertEquals(404, request("DELETE", rota, null, tokenAdmin).statusCode());
+        assertEquals(401, request("GET", "/auth/me", null, tokenAlvo).statusCode());
+
+        Usuario novaConta = user(alvo.getEmail(), PerfilUsuario.USER);
+        assertEquals(401, request("GET", "/auth/me", null, tokenAlvo).statusCode());
+        assertEquals(200, request("GET", "/auth/me", null, jwt.gerar(novaConta)).statusCode());
+    }
     @Test void rejeitaTokenExpiradoAdulteradoESenhaLongaEmBytes() throws Exception {
         Usuario u = user("user@example.com", PerfilUsuario.USER);
         var key = io.jsonwebtoken.security.Keys.hmacShaKeyFor(io.jsonwebtoken.io.Decoders.BASE64.decode("MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDE="));

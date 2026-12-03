@@ -29,16 +29,15 @@ public class JwtService {
         Instant agora = Instant.now();
         return Jwts.builder()
                 .subject(usuario.getEmail()) // Identidade incluída no token.
+                .claim("usuarioId", usuario.getId().toString())
                 .issuedAt(Date.from(agora))
                 .expiration(Date.from(agora.plusSeconds(expiracaoMinutos * 60)))
                 .signWith(chave, Jwts.SIG.HS256) // Assinatura HMAC SHA-256.
                 .compact();
     }
 
-    public String extrairEmailValidado(String token) {
-        // Rejeita assinaturas inválidas e tokens expirados; obtém o subject.
-        Claims claims = Jwts.parser().verifyWith(chave).build()
+    public Claims validar(String token) {
+        return Jwts.parser().verifyWith(chave).build()
                 .parseSignedClaims(token).getPayload();
-        return claims.getSubject();
     }
 }
